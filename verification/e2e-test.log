@@ -1,0 +1,56 @@
+
+> documentary-engine@0.1.0 test:e2e
+> node --experimental-strip-types --test --test-concurrency=1 tests/e2e/*.test.ts
+
+TAP version 13
+# Subtest: health and the agent-facing component registry
+ok 1 - health and the agent-facing component registry
+  ---
+  duration_ms: 266.203569
+  type: 'test'
+  ...
+# Subtest: validation endpoint returns structured findings
+ok 2 - validation endpoint returns structured findings
+  ---
+  duration_ms: 15.854097
+  type: 'test'
+  ...
+# Subtest: invalid or unsafe projects are rejected with 400
+ok 3 - invalid or unsafe projects are rejected with 400
+  ---
+  duration_ms: 8.981496
+  type: 'test'
+  ...
+# Subtest: save, update scene, revision history and restore
+ok 4 - save, update scene, revision history and restore
+  ---
+  duration_ms: 13.160472
+  type: 'test'
+  ...
+# Subtest: cancelling a running render hands the worker to the next queued job within 5s
+ok 5 - cancelling a running render hands the worker to the next queued job within 5s
+  ---
+  duration_ms: 6280.586341
+  type: 'test'
+  ...
+# Subtest: MCP server exposes the full agent loop over stdio
+ok 6 - MCP server exposes the full agent loop over stdio
+  ---
+  duration_ms: 113.474735
+  type: 'test'
+  ...
+# Subtest: repeat renders of fixed inputs give identical frames (same environment)
+ok 7 - repeat renders of fixed inputs give identical frames (same environment)
+  ---
+  duration_ms: 16301.102412
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23148.357358

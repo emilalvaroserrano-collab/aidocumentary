@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,42,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,0,2,60,60,50,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,00:00:00.56,00:00:02.50,Default,,0,0,0,,For centuries, the Moon was a distant
+Dialogue: 0,00:00:02.50,00:00:02.75,Default,,0,0,0,,world.
+Dialogue: 0,00:00:02.94,00:00:05.35,Default,,0,0,0,,In July nineteen sixty-nine, that changed.
+Dialogue: 0,00:00:06.54,00:00:08.39,Default,,0,0,0,,Three astronauts prepared for the journey: Neil
+Dialogue: 0,00:00:08.39,00:00:11.39,Default,,0,0,0,,Armstrong, Buzz Aldrin, and Michael Collins.
+Dialogue: 0,00:00:12.48,00:00:15.27,Default,,0,0,0,,On July sixteenth, the Saturn five launched
+Dialogue: 0,00:00:15.28,00:00:17.31,Default,,0,0,0,,Apollo eleven from Florida.
+Dialogue: 0,00:00:18.50,00:00:21.51,Default,,0,0,0,,The spacecraft crossed the vast distance between
+Dialogue: 0,00:00:21.51,00:00:22.55,Default,,0,0,0,,Earth and the Moon.
+Dialogue: 0,00:00:24.50,00:00:27.21,Default,,0,0,0,,Collins remained in orbit while Armstrong and
+Dialogue: 0,00:00:27.21,00:00:29.19,Default,,0,0,0,,Aldrin descended aboard Eagle.
+Dialogue: 0,00:00:30.50,00:00:34.03,Default,,0,0,0,,On July twentieth, Eagle touched down in
+Dialogue: 0,00:00:34.04,00:00:34.43,Default,,0,0,0,,the Sea of Tranquility.
+Dialogue: 0,00:00:36.46,00:00:39.11,Default,,0,0,0,,Armstrong stepped onto the lunar surface.
+Dialogue: 0,00:00:39.28,00:00:41.33,Default,,0,0,0,,Aldrin followed him onto the Moon.
+Dialogue: 0,00:00:42.46,00:00:45.35,Default,,0,0,0,,Aldrin photographed a bootprint, leaving a record
+Dialogue: 0,00:00:45.35,00:00:47.31,Default,,0,0,0,,of humanity's first lunar visit.
+Dialogue: 0,00:00:48.54,00:00:50.79,Default,,0,0,0,,Four days after the landing, the crew
+Dialogue: 0,00:00:50.79,00:00:52.11,Default,,0,0,0,,returned safely to Earth.
+Dialogue: 0,00:00:54.52,00:00:56.23,Default,,0,0,0,,The mission ended, but the view of
+Dialogue: 0,00:00:56.23,00:00:58.69,Default,,0,0,0,,our place in the universe changed forever.

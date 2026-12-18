@@ -9,14 +9,18 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "render": "node --experimental-strip-types workers/render.ts",
     "api": "node --experimental-strip-types apps/api/server.ts",
-    "demo": "python3 workers/prepare_demo.py && npm run render -- --project projects/apollo11.json",
+    "demo": "python3 workers/prepare_demo.py && npm run align -- projects/apollo11.json",
     "mcp": "node --experimental-strip-types apps/api/mcp.ts",
     "qa": "python3 workers/qa.py",
     "start": "npm run build && npm run api",
     "checkpoint": "node --experimental-strip-types workers/checkpoint.ts",
     "audio:mix": "python3 workers/audio_mix.py",
     "contact-sheet": "python3 workers/contact_sheet.py",
-    "accelerated": "node --experimental-strip-types workers/accelerated.ts"
+    "accelerated": "node --experimental-strip-types workers/accelerated.ts",
+    "align": "python3 workers/align.py",
+    "validate": "node --experimental-strip-types workers/validate.ts",
+    "test:e2e": "node --experimental-strip-types --test --test-concurrency=1 tests/e2e/*.test.ts",
+    "schema": "node --experimental-strip-types workers/schema.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.4.0",

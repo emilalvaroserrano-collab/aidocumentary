@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "hash": "f4b5f6a1921ed9abdd6cf7311f04f7c2ccfe1e9a0e532ff2f212562f36318d0d",
+  "started": 1797603613465,
+  "elapsedSeconds": 185.067,
+  "output": "/home/user/aidocumentary/exports/Apollo-11-Native.mp4",
+  "bytes": 19180243,
+  "mode": "native",
+  "expected": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 1800,
+    "durationSeconds": 60,
+    "codec": "h264",
+    "projectId": "apollo11",
+    "fullTimeline": true,
+    "frameRange": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "file": "Apollo-11-Native.mp4",
+  "status": "PASS",
+  "mode": "native",
+  "duration_seconds": 60.011,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "frames_decoded": 1800,
+  "frames_expected": 1800,
+  "audio_codec": "aac",
+  "audio_sample_rate": "48000",
+  "peak_db": -2.7,
+  "mean_db": -19.3,
+  "integrated_lufs": -16.5,
+  "true_peak_dbfs": -2.4,
+  "black_segments": [],
+  "missing_assets": [],
+  "invalid_caption_times": 0,
+  "alignment": "refined",
+  "caption_layout": {
+    "max_lines": 1,
+    "groups": 21,
+    "groups_over_two_lines": []
+  },
+  "timeline_coverage": {
+    "uncovered_frames": 0,
+    "overlapping_frames": 0
+  },
+  "sync": {
+    "words_checked": 120,
+    "words_overlapping_speech": 0.967,
+    "speech_without_caption": 0.002,
+    "caption_speech_iou": 0.847,
+    "best_lag_ms": 0,
+    "best_lag_iou": 0.847,
+    "worst_words": [
+      "in",
+      "for",
+      "the",
+      "the",
+      "down"
+    ]
+  },
+  "issues": [],
+  "warnings": [],
+  "limitations": [
+    "Automated checks do not prove historical accuracy, aesthetics or word-perfect synchronization.",
+    "Sync metrics compare caption windows with measured speech energy; they are not forced alignment."
+  ]
+}

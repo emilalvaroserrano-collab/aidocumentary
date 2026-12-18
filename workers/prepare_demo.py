@@ -46,6 +46,8 @@ def main():
   scene={'id':f'scene-{i+1:02d}','start':st,'duration':6,'component':component,'title':title,'eyebrow':eyebrow,'description':desc,'narration':script,'palette':'blue' if i in [3,4,9] else 'amber','transition':'fade' if i==0 else 'cut','transitionSeconds':.35,'effect':'grain','params':{}}
   if asset:scene['asset']=asset
   if i==1:scene['assets']=['crew','walkout','aldrin']
+  if i==3:scene['params']={'fromLabel':'EARTH','toLabel':'MOON','caption':'ILLUSTRATIVE TRAJECTORY · NOT TO SCALE'}
+  if i==8:scene['params']={'masthead':'MISSION BRIEF','date':'JULY 1969'}
   if i==4:scene['params']={'mode':'orbit','flame':True};scene['effect']='dust'
   if i==8:scene['events']=[{'word':'Earth.','effect':'fire','duration':2.0}];scene['credit']='ILLUSTRATIVE MOTION EFFECT · NOT A HISTORICAL EVENT'
   scenes.append(scene)
@@ -71,7 +73,7 @@ def main():
  for p in A.glob('voice-*.wav'):p.unlink()
  records=[{'id':id,'path':'assets/'+file,'kind':'image','title':title,'date':date,'credit':'NASA','source':src,'license':'NASA media usage guidelines; NASA credit; not endorsement','illustrative':False} for id,file,title,date,nid,src in assets]
  records += [{'id':'mix','path':'assets/mix.wav','kind':'audio','title':'Original procedural score, offline synthetic voice and SFX','illustrative':True}]
- project={'id':'apollo11','title':'Apollo 11 — The Moon Within Reach','width':1920,'height':1080,'fps':30,'duration':60,'scenes':scenes,'assets':records,'words':words,'alignment':'estimated','captions':{'enabled':True,'fontSize':40,'color':'#faf7ee','highlight':'#f9c87d','maxWords':7},'audio':[{'asset':'mix','start':0,'end':60,'role':'mix','volume':1}],'notes':['Narration is generated locally using FFmpeg flite; word timings are estimated, not forced aligned.','NASA archival photographs are credited on screen. All maps, 3D reconstructions and newspaper graphics are illustrative.','Original score and sound effects synthesized in code. No image/video generation API.']}
+ project={'id':'apollo11','title':'Apollo 11 — The Moon Within Reach','width':1920,'height':1080,'fps':30,'duration':60,'scenes':scenes,'assets':records,'words':words,'alignment':'estimated','badge':'FIELD NOTES','captions':{'enabled':True,'fontSize':40,'color':'#faf7ee','highlight':'#f9c87d','maxWords':7},'audio':[{'asset':'mix','start':0,'end':60,'role':'mix','volume':1}],'notes':['Narration is generated locally using FFmpeg flite; word timings are estimated, not forced aligned.','NASA archival photographs are credited on screen. All maps, 3D reconstructions and newspaper graphics are illustrative.','Original score and sound effects synthesized in code. No image/video generation API.']}
  (ROOT/'projects/apollo11.json').write_text(json.dumps(project,indent=2))
  (ROOT/'assets/SOURCES.json').write_text(json.dumps({'sources':[{'id':id,'nasa_id':nid,'download':f'https://images-assets.nasa.gov/image/{nid}/{nid}~medium.jpg','title':title,'date':date,'credit':'NASA','reference':src} for id,file,title,date,nid,src in assets],'usage':'https://www.nasa.gov/nasa-brand-center/images-and-media/'},indent=2))
  print(f'Prepared {len(scenes)} scenes, {len(words)} words, {len(assets)} archival assets, 60-second mix.')

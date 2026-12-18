@@ -1,4 +1,4 @@
-import express from 'express';import {WebSocketServer} from 'ws';import {createServer} from 'node:http';import {spawn,type ChildProcess} from 'node:child_process';import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';import {resolve,basename} from 'node:path';import {randomUUID} from 'node:crypto';import {parseProject,registry} from '../../packages/timeline/index.ts';import type {Project} from '../../packages/timeline/index.ts';
+import express from 'express';import {WebSocketServer} from 'ws';import {createServer} from 'node:http';import {spawn,type ChildProcess} from 'node:child_process';import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';import {resolve,basename} from 'node:path';import {randomUUID} from 'node:crypto';import {parseProject,registry} from '../../packages/timeline/index.ts';import {validateProject} from '../../packages/timeline/validate.ts';import type {Project} from '../../packages/timeline/index.ts';
 const app=express(),server=createServer(app),ws=new WebSocketServer({server,path:'/api/events'});app.use(express.json({limit:'12mb'}));app.use('/api/exports',express.static(resolve('exports')));app.use('/assets',express.static(resolve('public/assets')));
 mkdirSync('projects',{recursive:true});mkdirSync('exports',{recursive:true});mkdirSync('projects/versions',{recursive:true});mkdirSync('projects/jobs',{recursive:true});
 const file=(id:string)=>{if(!/^[a-zA-Z0-9_-]+$/.test(id))throw Error('Invalid project id');return resolve('projects',id+'.json')};
@@ -9,6 +9,7 @@ const jobs=new Map<string,Job>();const publish=(j:Job)=>{const {process,...data}
 const safeAssets=(p:Project)=>{for(const a of p.assets){if(!/^https?:/.test(a.path)&&(a.path.startsWith('/')||a.path.includes('..')||a.path.includes('\\')))throw Error('Unsafe asset path');}return p};
 app.get('/api/health',(_q,r)=>r.json({ok:true,engine:'remotion',version:'0.1.0',jobs:jobs.size}));
 app.get('/api/components',(_q,r)=>r.json(registry));
+app.post('/api/validate',(q,r)=>r.json(validateProject(q.body?.project??q.body,path=>existsSync(resolve('public',path)))));
 app.get('/api/projects',(_q,r)=>r.json(readdirSync('projects').filter(f=>f.endsWith('.json')).map(f=>{try{let p=get(f.slice(0,-5));return {id:p.id,title:p.title,duration:p.duration,scenes:p.scenes.length}}catch{return null}}).filter(Boolean)));
 app.get('/api/projects/:id',(q,r)=>r.json(get(q.params.id)));
 app.post('/api/projects',(q,r)=>r.json(save(safeAssets(parseProject(q.body)))));
