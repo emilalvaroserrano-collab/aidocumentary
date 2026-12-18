@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> documentary-engine@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ fixture is 60 seconds, 1080p and 1800 frames (2.692415ms)
+✔ every frame is covered and scene boundaries are exact (14.079055ms)
+✔ schema rejects missing asset and scene overflow (7.074286ms)
+✔ split operation preserves total duration and boundary (2.875333ms)
+✔ interpolated keys, endpoints, and ease (1.766588ms)
+✔ trigger words map to local scene seconds (0.460434ms)
+✔ caption groups, timestamps and format exports (1.641107ms)
+✔ component registry contains reusable 2D, video and 3D scenes (0.331852ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2005.633965

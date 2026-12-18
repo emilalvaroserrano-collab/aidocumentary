@@ -1,1 +1,86 @@
-# aidocumentary
+# AI Documentary Engine · v0.1.0
+
+A local-first, TypeScript/React/Remotion/Three.js documentary rendering toolkit. The renderer accepts a validated timeline, renders frame-dependent components, and exports film + captions. No AI image or video-generation provider is needed.
+
+The bundled test project, **Apollo 11 — The Moon Within Reach**, is a 60-second, ten-scene documentary using NASA archival photographs (see `assets/SOURCES.json`), illustrative procedural graphics, locally synthesized narration, an original procedural score, and timed captions. NASA imagery is used for historical context, not to imply endorsement.
+
+The GitHub checkout stores the bundled demo master as compact MP3; `workers/prepare_demo.py` regenerates the uncompressed WAV master and all three audio stems locally. The original uncompressed assets are also in the delivered source archive.
+
+## Quick start (macOS, Linux)
+
+Prerequisites: Node 24+, npm, FFmpeg and FFprobe on PATH; Python 3 with NumPy/Pillow if running the audio/QA helpers. Linux can use the bundled npm Chromium dependency; on macOS the renderer selects installed Google Chrome or can accept `CHROME_BIN=/path/to/chrome`.
+
+```sh
+npm ci
+python3 -m pip install -r requirements.txt
+npm run build
+npm run api
+```
+
+Open http://localhost:4174. The built studio is served by the local API. It includes the timeline, real audio waveform, scene inspector, JSON import/export, preview, project version history, and render controls. The server binds to loopback by default; it is not an authenticated multi-user cloud deployment.
+
+```sh
+npm test
+npm run render -- --project projects/apollo11.json --out exports/Apollo-11-Documentary.mp4
+npm run render -- --project projects/apollo11.json --preview
+npm run render -- --project projects/apollo11.json --scene scene-05
+npm run render -- --project projects/apollo11.json --still --frame 800 --out exports/frame.png
+npm run render -- --project projects/apollo11.json --concurrency 4 --cache
+npm run accelerated -- projects/apollo11.json exports/Apollo-11-Accelerated.mp4 3
+npm run qa -- exports/Apollo-11-Accelerated.mp4 projects/apollo11.json
+npm run contact-sheet -- exports/Apollo-11-Accelerated.mp4 projects/apollo11.json
+```
+
+The native renderer generates every frame (up to 4K/60fps, dependent on host hardware). On constrained CPU-only hosts, accelerated mode samples at a divisor of output FPS, interpolates between samples using FFmpeg, and burns captions at the output frame rate. It is a draft/presentation option, not equivalent to native temporal sampling. In accelerated mode the bundled project uses its pre-mixed master audio.
+
+For scene-range resumability:
+```sh
+npm run checkpoint -- projects/apollo11.json exports/Apollo-11-Checkpoint.mp4
+```
+Completed chunks have cache receipts; the checkpoint concatenation path is an experimental helper. Full native renders are cached by project, asset bytes, render settings, and component source. `--hardware` requests available hardware encoding. VideoToolbox performance is not yet benchmarked on a physical Apple Silicon machine.
+
+## Timeline contract
+
+`packages/timeline/index.ts` owns the Zod schema. Project width/height/fps/duration; assets with IDs, media paths, credit, dates and source references; scenes with start/duration/component/transition/params; per-layer keyframes, event triggers by local second or narration word; ordered word timings; audio track placement, role, volume and fades; caption options. All scene IDs and asset references are checked before rendering.
+
+The render frame clock is the only source for animated geometry, camera, effects, transitions, and captions. Overlap is composited in scene order. Split operations create new IDs. Asset paths are relative to `public/`. For a new project, copy media to `public/assets/`, create or import project JSON, render. The studio does not regenerate speech when its narration field changes; regenerate the audio and alignment separately.
+
+## Components
+
+- `title`, `archive`, `newspaper`, `board`, `map`, `chart`, `stickman`, `three`, `video`, `quote`, `endcard`.
+- 2D layers: text, image, shape, muted footage, normalized placement, easing keyframes.
+- Three.js: procedural orbit and surface/astronaut, moving camera, lighting, stars, GLTF/GLB loader hook, GLSL flame shader. Visuals are schematic; not scientifically accurate models.
+- Frame-driven VFX: edge flame/embers, fog gradient, dust, rain, snow, water ripple, grain, glitch. They are lightweight procedural effects rather than a full fluid or volumetric simulation.
+- SRT, VTT, ASS sidecars; karaoke captions in the renderer; safe-ish margins and wrapping.
+
+## Audio and alignment
+
+The demo audio was generated with FFmpeg's Flite filter and Python/NumPy. It is a synthetic voice, not a human performance. Its word timestamps are **estimated from sentence timing**, not WhisperX-forced-aligned. `packages/audio/adapters.py` provides an optional ElevenLabs adapter (environment key), a configurable Voicebox command, and WhisperX CLI wrapper/parser; paid/local third-party providers are not configured or verified in this release. `workers/audio_mix.py` mixes any FFmpeg-readable audio, stereo panning, fades, word-time-driven music ducking and peak limiting.
+
+```sh
+python workers/prepare_demo.py
+npm run audio:mix -- projects/apollo11.json public/assets/master.wav
+```
+
+## API
+
+- GET /api/health
+- GET /api/components
+- GET /api/projects, GET /api/projects/:id
+- POST /api/projects (validated project JSON)
+- POST /api/scenes ({projectId, scene})
+- POST /api/render, /api/render/preview, /api/render/accelerated, /api/render/scene ({projectId or project, sceneId when applicable, codec, concurrency})
+- GET /api/render/status?id=...
+- POST /api/render/cancel ({id})
+- GET /api/projects/:id/versions; POST /api/projects/:id/restore
+- WS /api/events (job updates)
+
+Queue snapshots prevent later project edits affecting queued jobs. Local HTTP only, in-memory job registry and one active worker. The stdio MCP server (`npm run mcp`) exposes registry, render, and render-status tools through the API. JSON-RPC initialization, tool listing and registry calls were smoke-tested. External MCP client interoperability is not yet fully tested.
+
+## Output verification
+
+`workers/qa.py` uses FFprobe/FFmpeg to inspect duration, FPS, dimensions, codecs, stream duration, missing assets, sample peak, corrupted media and black segments; it checks word-time validity. Contact sheet tool samples every scene. This is not a substitute for human visual review or verified speech alignment.
+
+## Implementation status
+
+This is a runnable MVP, not the completed eleven-phase production roadmap. Core rendering, timeline and studio are implemented. Advanced physically based simulation (true volumetric fog, cloth, water, IK physics), optical motion blur/true depth of field, comprehensive LUT grading, full multilingual typesetting, robust automated text-overflow and lip/audio alignment QA, per-scene content hashing of shared dependencies, persistent/distributed queue, production MCP compatibility and platform-specific 4K/VideoToolbox benchmarks remain future work. Formats and integrations beyond the exercised 1080p H.264 path are supported by options but not exhaustively tested. See TEST-REPORT.md for actual exercised paths.

@@ -1,0 +1,77 @@
+{
+  "sources": [
+    {
+      "id": "launch",
+      "nasa_id": "s69-39525",
+      "download": "https://images-assets.nasa.gov/image/s69-39525/s69-39525~medium.jpg",
+      "title": "Saturn V at liftoff",
+      "date": "16 Jul 1969",
+      "credit": "NASA",
+      "reference": "https://www.nasa.gov/image-article/apollo-11-lifts-off-3/"
+    },
+    {
+      "id": "crew",
+      "nasa_id": "S69-31739",
+      "download": "https://images-assets.nasa.gov/image/S69-31739/S69-31739~medium.jpg",
+      "title": "Apollo 11 crew portrait",
+      "date": "1969",
+      "credit": "NASA",
+      "reference": "https://www.nasa.gov/specials/apollo50th/missions.html"
+    },
+    {
+      "id": "walkout",
+      "nasa_id": "S69-39956",
+      "download": "https://images-assets.nasa.gov/image/S69-39956/S69-39956~medium.jpg",
+      "title": "Apollo 11 crew walkout",
+      "date": "1969",
+      "credit": "NASA",
+      "reference": "https://www.nasa.gov/specials/apollo50th/missions.html"
+    },
+    {
+      "id": "aldrin",
+      "nasa_id": "as11-40-5903",
+      "download": "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~medium.jpg",
+      "title": "Buzz Aldrin on the Moon",
+      "date": "20 Jul 1969",
+      "credit": "NASA",
+      "reference": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5903&mission=AS11&roll=40"
+    },
+    {
+      "id": "module",
+      "nasa_id": "as11-40-5927",
+      "download": "https://images-assets.nasa.gov/image/as11-40-5927/as11-40-5927~medium.jpg",
+      "title": "Eagle lunar module",
+      "date": "20 Jul 1969",
+      "credit": "NASA",
+      "reference": "https://www.nasa.gov/specials/apollo50th/missions.html"
+    },
+    {
+      "id": "ladder",
+      "nasa_id": "as11-40-5868",
+      "download": "https://images-assets.nasa.gov/image/as11-40-5868/as11-40-5868~medium.jpg",
+      "title": "Astronaut on Eagle ladder",
+      "date": "20 Jul 1969",
+      "credit": "NASA",
+      "reference": "https://www.nasa.gov/specials/apollo50th/missions.html"
+    },
+    {
+      "id": "boot",
+      "nasa_id": "as11-40-5878",
+      "download": "https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~medium.jpg",
+      "title": "Buzz Aldrin's bootprint",
+      "date": "20 Jul 1969",
+      "credit": "NASA",
+      "reference": "https://science.nasa.gov/resource/apollo-11-bootprint/"
+    },
+    {
+      "id": "earth",
+      "nasa_id": "as11-44-6549",
+      "download": "https://images-assets.nasa.gov/image/as11-44-6549/as11-44-6549~medium.jpg",
+      "title": "Earth above lunar horizon",
+      "date": "1969",
+      "credit": "NASA",
+      "reference": "https://www.nasa.gov/specials/apollo50th/missions.html"
+    }
+  ],
+  "usage": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}

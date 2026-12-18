@@ -1,0 +1,11 @@
+node_modules/
+dist/
+exports/
+projects/jobs/
+projects/versions/
+*.partial.*
+.env
+.DS_Store
+
+public/assets/*.wav
+__pycache__/
