@@ -84,3 +84,14 @@ Queue snapshots prevent later project edits affecting queued jobs. Local HTTP on
 ## Implementation status
 
 This is a runnable MVP, not the completed eleven-phase production roadmap. Core rendering, timeline and studio are implemented. Advanced physically based simulation (true volumetric fog, cloth, water, IK physics), optical motion blur/true depth of field, comprehensive LUT grading, full multilingual typesetting, robust automated text-overflow and lip/audio alignment QA, per-scene content hashing of shared dependencies, persistent/distributed queue, production MCP compatibility and platform-specific 4K/VideoToolbox benchmarks remain future work. Formats and integrations beyond the exercised 1080p H.264 path are supported by options but not exhaustively tested. See TEST-REPORT.md for actual exercised paths.
+
+
+## GitHub Pages studio preview
+
+The prebuilt static studio lives on the `gh-pages` branch. Configure Pages to publish that branch from its root. The expected site is https://emilalvaroserrano-collab.github.io/aidocumentary/.
+
+```bash
+GITHUB_PAGES=true npm run build
+```
+
+This produces a Pages-compatible `dist/` with repository-relative asset URLs. The hosted studio supports preview playback, scene editing, JSON import/export, timeline scrubbing, and bundled sample media. Final video encoding and render workers require the local Node.js/FFmpeg runtime; hosted render controls are disabled. A standard `npm run build` still targets the local server.
