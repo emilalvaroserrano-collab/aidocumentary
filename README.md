@@ -101,7 +101,7 @@ This is a runnable MVP, not the completed eleven-phase production roadmap. Core 
 
 ## GitHub Pages studio preview
 
-The prebuilt static studio lives on the `gh-pages` branch. Configure Pages to publish that branch from its root. The expected site is https://emilalvaroserrano-collab.github.io/aidocumentary/.
+The prebuilt static studio lives on the `gh-pages` branch; Pages publishes that branch from its root. `.github/workflows/pages.yml` rebuilds and republishes it on every push to `main` (and on manual dispatch): it runs `npm ci`, `npm test` (a failing test blocks the deploy), `GITHUB_PAGES=true npm run build`, then commits `dist/` to `gh-pages` as `github-actions[bot]`, skipping the commit when the build is unchanged. The expected site is https://emilalvaroserrano-collab.github.io/aidocumentary/.
 
 ```bash
 GITHUB_PAGES=true npm run build

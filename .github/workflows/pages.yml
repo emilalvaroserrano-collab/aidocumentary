@@ -1,0 +1,57 @@
+# Rebuild the browser studio and publish it to the gh-pages branch, which GitHub Pages serves.
+# Runs on every push to main (and manually). Unit tests gate the deploy: a red main is never published.
+name: Deploy studio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the built site to gh-pages
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false # never interrupt a half-pushed deploy; the next run publishes the newer build
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # the version the test suite is verified on
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build studio for the /aidocumentary/ subpath
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+
+      - name: Publish dist/ to gh-pages
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          cd "$RUNNER_TEMP/site"
+          git rm -rq --ignore-unmatch .
+          cp -r "$GITHUB_WORKSPACE/dist/." .
+          touch .nojekyll # serve files as-is (no Jekyll processing)
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Built site is identical to what is deployed; nothing to publish."
+            exit 0
+          fi
+          git commit -q -m "Deploy studio from ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
+          echo "Published ${GITHUB_SHA::7} to gh-pages"
