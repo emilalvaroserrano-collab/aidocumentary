@@ -1,8 +1,0 @@
-import type { Project,Word } from '../timeline/index.ts';
-export function captionGroups(words:Word[],max=7){const groups:Word[][]=[];let current:Word[]=[];for(const w of words){if(current.length&&(current.length>=max||w.start-current.at(-1)!.end>.45||/[.?!]$/.test(current.at(-1)!.text))){groups.push(current);current=[]}current.push(w)}if(current.length)groups.push(current);return groups}
-const ts=(n:number,sep:string)=>{const ms=Math.round(n*1000);return [Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(x=>String(x).padStart(2,'0')).join(':')+sep+String(ms%1000).padStart(3,'0')};
-export function subtitleText(p:Project,format:'srt'|'vtt'|'ass'='srt'){
-const g=captionGroups(p.words,p.captions.maxWords);
-if(format==='ass'){return '[Script Info]\nScriptType: v4.00+\nPlayResX: '+p.width+'\nPlayResY: '+p.height+'\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,42,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,0,2,60,60,50,1\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'+g.map(x=>'Dialogue: 0,'+ts(x[0].start,'.').slice(0,-1)+','+ts(x.at(-1)!.end,'.').slice(0,-1)+',Default,,0,0,0,,'+x.map(w=>w.text).join(' ')).join('\n')}
-return (format==='vtt'?'WEBVTT\n\n':'')+g.map((x,i)=>(format==='srt'?(i+1)+'\n':'')+ts(x[0].start,format==='srt'?',':'.')+' --> '+ts(x.at(-1)!.end,format==='srt'?',':'.')+'\n'+x.map(w=>w.text).join(' ')).join('\n\n')+'\n';
-}
