@@ -12,13 +12,14 @@ function Astronaut({time}:{time:number}){const swing=Math.sin(time*4)*.25;return
 function Space({scene,project}:{scene:Scene;project:Project}){
  const f=useCurrentFrame(),{fps}=useVideoConfig(),t=sceneTime(f,fps,scene);const {camera}=useThree();
  const mode=String(scene.params.mode||'orbit');
+ if(camera instanceof THREE.PerspectiveCamera){camera.fov=scene.direction?.lens??42;camera.updateProjectionMatrix()}
  camera.position.set(mode==='surface'?3.8+Math.sin(t*.25)*.6:0,mode==='surface'?2.2:1,mode==='surface'?6.4:7.5);camera.lookAt(0,mode==='surface'?.6:0,0);
  const stars=useMemo(()=>{let p=[];for(let i=0;i<350;i++){const a=seeded(i+50)*Math.PI*2,z=seeded(i+600)*2-1,r=30;p.push(Math.cos(a)*Math.sqrt(1-z*z)*r,z*r,Math.sin(a)*Math.sqrt(1-z*z)*r)}return new Float32Array(p)},[]);
  const lunarGeo=useMemo(()=>{let g=new THREE.SphereGeometry(1.35,64,48);let a=g.attributes.position;let cols=[];for(let i=0;i<a.count;i++){const n=seeded(i*7);let c=.34+.23*n;cols.push(c,c*1.02,c*1.05)}g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));return g},[]);
  const floorGeo=useMemo(()=>{let g=new THREE.PlaneGeometry(40,40,70,70),a=g.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,(seeded(i*9)-.5)*.17);g.computeVertexNormals();return g},[]);
  const model=typeof scene.params.modelAsset==='string'?project.assets.find(a=>a.id===scene.params.modelAsset):undefined;
  return <>
- <color attach="background" args={['#03060e']}/><ambientLight intensity={.35}/><directionalLight position={[-4,6,4]} intensity={3.4} castShadow />
+ <color attach="background" args={['#03060e']}/><ambientLight intensity={.35}/><directionalLight position={[-4,6,4]} intensity={3.4*(scene.direction?.light??1)} castShadow />
  <points><bufferGeometry><bufferAttribute attach="attributes-position" args={[stars,3]}/></bufferGeometry><pointsMaterial color="#c4d8ff" size={.025} sizeAttenuation/></points>
  {mode==='surface'?<><mesh geometry={floorGeo} rotation={[-Math.PI/2,0,0]} position={[0,-.7,0]} receiveShadow><meshStandardMaterial color="#6e7074" roughness={1}/></mesh><Astronaut time={t}/><mesh position={[-4,3,-12]}><sphereGeometry args={[1.2,32,24]}/><meshStandardMaterial color="#477abe"/></mesh></>:<>
  <mesh geometry={lunarGeo} position={[-1.7,0,0]} rotation={[.1,t*.07,0]}><meshStandardMaterial vertexColors roughness={.95}/></mesh>

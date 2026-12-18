@@ -2,6 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "hiddenTracks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "id": {
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]+$"
@@ -50,6 +56,77 @@
       "items": {
         "type": "object",
         "properties": {
+          "direction": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "type": "string",
+                "enum": [
+                  "static",
+                  "push",
+                  "pull",
+                  "pan-left",
+                  "pan-right"
+                ]
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.6
+              },
+              "light": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 3
+              },
+              "lens": {
+                "type": "number",
+                "minimum": 22,
+                "maximum": 80
+              },
+              "backend": {
+                "type": "string",
+                "enum": [
+                  "three",
+                  "blender"
+                ]
+              }
+            }
+          },
+          "titles": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "number",
+                "minimum": 0
+              },
+              "to": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          "fx": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "number",
+                "minimum": 0
+              },
+              "to": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          },
           "id": {
             "type": "string",
             "pattern": "^[a-zA-Z0-9_-]+$"
@@ -162,6 +239,23 @@
             "items": {
               "type": "object",
               "properties": {
+                "window": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "to": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ]
+                },
                 "type": {
                   "type": "string",
                   "enum": [
@@ -380,6 +474,10 @@
       "items": {
         "type": "object",
         "properties": {
+          "trim": {
+            "type": "number",
+            "minimum": 0
+          },
           "asset": {
             "type": "string"
           },

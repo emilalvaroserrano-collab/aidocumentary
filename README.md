@@ -6,6 +6,20 @@ The bundled test project, **Apollo 11 — The Moon Within Reach**, is a 60-secon
 
 The GitHub checkout stores the bundled demo master as compact MP3; `workers/prepare_demo.py` regenerates the uncompressed WAV master and all three audio stems locally. The original uncompressed assets are also in the delivered source archive.
 
+## Layered movie editor
+
+The timeline sits below the program monitor. Drag the playhead or ruler to scrub, use Space for playback and the arrow keys to step one frame. Select a clip to open its inspector. Drag a picture or 3D shot to move its scene, including attached titles, effects and overlays. Audio and word timestamps stay on the master clock. Check the timeline for gaps after moving shots. Split cuts the visible scene at the playhead.
+
+Use **+ Layer** to add text, a rectangle or a project image or video. Drag the clip body to move it within the shot. Trim its edges to set the in and out points. The same handles adjust titles, effects, scene boundaries and audio. Visibility, mute and timing are saved in project JSON. Timing locks and undo history belong to the current session. Each audio track gets a waveform and volume and fade controls. The demo contains a single premixed master.
+
+### Shot direction and rendering
+
+Select **Direct scene** to review and apply a JSON shot proposal. The hosted editor can copy a prompt and accept a pasted response. The local API discovers Ollama models at `GET /api/direct/models` and requests shot settings at `POST /api/direct`. The default Ollama address is `http://127.0.0.1:11434`, configurable with `OLLAMA_URL`. The director accepts only validated camera movement, strength, field of view, lighting, effect and transition values. It cannot supply executable scripts or change the render backend.
+
+Open **3D scenes → Blender · Orbit** in the Apollo studio demo. Three.js provides interactive previews. The local native worker runs Blender Python with Cycles for the orbital and lunar surface presets, then Remotion composites the PNG frames, overlays, effects, captions and audio. The two renderers share timing, camera controls and scene parameters. Materials and lighting differ. These presets are illustrative reconstructions.
+
+Install Blender 4.3 with Cycles on the rendering host, on PATH or at the standard macOS app location. Override the executable with `BLENDER_BIN`. The studio defaults new 3D shots and its demo to Blender. Existing JSON without a backend retains Three.js rendering. For a native Blender shot set `"direction":{"backend":"blender","move":"push","strength":0.12,"lens":42,"light":1}` on a `three` scene. Lens is vertical field of view in degrees. Use `params.mode` of `orbit` or `surface`. Custom glTF assets require the Three.js backend. Native jobs generate only frames in the requested range. Preview and accelerated drafts use Three.js. Use native final rendering for the edited audio mix and captions.
+
 ## Quick start (macOS, Linux)
 
 Prerequisites: Node 24+, npm, FFmpeg and FFprobe on PATH; Python 3 with NumPy/Pillow if running the audio/QA helpers. Linux can use the bundled npm Chromium dependency; on macOS the renderer selects installed Google Chrome or can accept `CHROME_BIN=/path/to/chrome`.
