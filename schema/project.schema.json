@@ -62,6 +62,15 @@
             "type": "number",
             "exclusiveMinimum": 0
           },
+          "offset": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "span": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
           "component": {
             "type": "string",
             "enum": [
@@ -225,25 +234,15 @@
                       },
                       "required": [
                         "at",
-                        "value",
-                        "ease"
-                      ],
-                      "additionalProperties": false
+                        "value"
+                      ]
                     }
                   }
                 }
               },
               "required": [
-                "type",
-                "x",
-                "y",
-                "width",
-                "height",
-                "opacity",
-                "rotation",
-                "keyframes"
-              ],
-              "additionalProperties": false
+                "type"
+              ]
             }
           },
           "events": {
@@ -280,10 +279,8 @@
                 }
               },
               "required": [
-                "effect",
-                "duration"
-              ],
-              "additionalProperties": false
+                "effect"
+              ]
             }
           },
           "params": {
@@ -299,21 +296,8 @@
           "id",
           "start",
           "duration",
-          "component",
-          "title",
-          "eyebrow",
-          "description",
-          "narration",
-          "assets",
-          "palette",
-          "transition",
-          "transitionSeconds",
-          "effect",
-          "layers",
-          "events",
-          "params"
-        ],
-        "additionalProperties": false
+          "component"
+        ]
       }
     },
     "assets": {
@@ -361,10 +345,8 @@
         "required": [
           "id",
           "path",
-          "kind",
-          "illustrative"
-        ],
-        "additionalProperties": false
+          "kind"
+        ]
       }
     },
     "words": {
@@ -389,8 +371,7 @@
           "text",
           "start",
           "end"
-        ],
-        "additionalProperties": false
+        ]
       }
     },
     "audio": {
@@ -445,15 +426,8 @@
           }
         },
         "required": [
-          "asset",
-          "start",
-          "volume",
-          "role",
-          "fadeIn",
-          "fadeOut",
-          "pan"
-        ],
-        "additionalProperties": false
+          "asset"
+        ]
       }
     },
     "captions": {
@@ -489,21 +463,18 @@
           "minimum": 1,
           "maximum": 15
         }
-      },
-      "required": [
-        "enabled",
-        "fontSize",
-        "color",
-        "highlight",
-        "maxWords"
-      ],
-      "additionalProperties": false
+      }
+    },
+    "badge": {
+      "default": "",
+      "type": "string"
     },
     "alignment": {
       "default": "none",
       "type": "string",
       "enum": [
         "verified",
+        "refined",
         "estimated",
         "none"
       ]
@@ -523,13 +494,6 @@
     "height",
     "fps",
     "duration",
-    "scenes",
-    "assets",
-    "words",
-    "audio",
-    "captions",
-    "alignment",
-    "notes"
-  ],
-  "additionalProperties": false
+    "scenes"
+  ]
 }

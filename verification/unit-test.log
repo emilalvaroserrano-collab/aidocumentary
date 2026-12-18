@@ -1,21 +1,182 @@
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
 > documentary-engine@0.1.0 test
 > node --experimental-strip-types --test tests/*.test.ts
 
-✔ fixture is 60 seconds, 1080p and 1800 frames (2.692415ms)
-✔ every frame is covered and scene boundaries are exact (14.079055ms)
-✔ schema rejects missing asset and scene overflow (7.074286ms)
-✔ split operation preserves total duration and boundary (2.875333ms)
-✔ interpolated keys, endpoints, and ease (1.766588ms)
-✔ trigger words map to local scene seconds (0.460434ms)
-✔ caption groups, timestamps and format exports (1.641107ms)
-✔ component registry contains reusable 2D, video and 3D scenes (0.331852ms)
-ℹ tests 8
-ℹ suites 0
-ℹ pass 8
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 2005.633965
+TAP version 13
+# Subtest: registry documents every component exactly once
+ok 1 - registry documents every component exactly once
+  ---
+  duration_ms: 0.970387
+  type: 'test'
+  ...
+# Subtest: every documented param is actually read by the renderer
+ok 2 - every documented param is actually read by the renderer
+  ---
+  duration_ms: 0.430663
+  type: 'test'
+  ...
+# Subtest: every param the renderer reads is documented
+ok 3 - every param the renderer reads is documented
+  ---
+  duration_ms: 0.212698
+  type: 'test'
+  ...
+# Subtest: schema/project.schema.json matches the Zod schema (run `npm run schema` after changing it)
+ok 4 - schema/project.schema.json matches the Zod schema (run `npm run schema` after changing it)
+  ---
+  duration_ms: 4.619369
+  type: 'test'
+  ...
+# Subtest: generated schema documents the scene clock and badge fields
+ok 5 - generated schema documents the scene clock and badge fields
+  ---
+  duration_ms: 2.436746
+  type: 'test'
+  ...
+# Subtest: every relative markdown link in the skills resolves
+ok 6 - every relative markdown link in the skills resolves
+  ---
+  duration_ms: 0.885781
+  type: 'test'
+  ...
+# Subtest: every `npm run <script>` named in the skills exists in package.json
+ok 7 - every `npm run <script>` named in the skills exists in package.json
+  ---
+  duration_ms: 0.29718
+  type: 'test'
+  ...
+# Subtest: every MCP tool named in the skills is implemented
+ok 8 - every MCP tool named in the skills is implemented
+  ---
+  duration_ms: 0.249823
+  type: 'test'
+  ...
+# Subtest: the skills index routes to every stage skill
+ok 9 - the skills index routes to every stage skill
+  ---
+  duration_ms: 0.186678
+  type: 'test'
+  ...
+# Subtest: the Claude Code entry skill has valid frontmatter
+ok 10 - the Claude Code entry skill has valid frontmatter
+  ---
+  duration_ms: 0.156876
+  type: 'test'
+  ...
+# Subtest: split keeps one continuous scene clock across both halves
+ok 11 - split keeps one continuous scene clock across both halves
+  ---
+  duration_ms: 5.865519
+  type: 'test'
+  ...
+# Subtest: splitting twice yields unique ids and preserves total coverage
+ok 12 - splitting twice yields unique ids and preserves total coverage
+  ---
+  duration_ms: 11.780594
+  type: 'test'
+  ...
+# Subtest: narration text is divided by spoken words instead of duplicated
+ok 13 - narration text is divided by spoken words instead of duplicated
+  ---
+  duration_ms: 0.60614
+  type: 'test'
+  ...
+# Subtest: word-triggered events keep the same absolute time after a split
+ok 14 - word-triggered events keep the same absolute time after a split
+  ---
+  duration_ms: 0.7892
+  type: 'test'
+  ...
+# Subtest: timed events straddling the cut survive in both halves
+ok 15 - timed events straddling the cut survive in both halves
+  ---
+  duration_ms: 1.973512
+  type: 'test'
+  ...
+# Subtest: fixture is 60 seconds, 1080p and 1800 frames
+ok 16 - fixture is 60 seconds, 1080p and 1800 frames
+  ---
+  duration_ms: 0.529718
+  type: 'test'
+  ...
+# Subtest: every frame is covered and scene boundaries are exact
+ok 17 - every frame is covered and scene boundaries are exact
+  ---
+  duration_ms: 1.976784
+  type: 'test'
+  ...
+# Subtest: schema rejects missing asset and scene overflow
+ok 18 - schema rejects missing asset and scene overflow
+  ---
+  duration_ms: 1.482527
+  type: 'test'
+  ...
+# Subtest: split operation preserves total duration and boundary
+ok 19 - split operation preserves total duration and boundary
+  ---
+  duration_ms: 0.929624
+  type: 'test'
+  ...
+# Subtest: interpolated keys, endpoints, and ease
+ok 20 - interpolated keys, endpoints, and ease
+  ---
+  duration_ms: 0.198195
+  type: 'test'
+  ...
+# Subtest: trigger words map to local scene seconds
+ok 21 - trigger words map to local scene seconds
+  ---
+  duration_ms: 0.172192
+  type: 'test'
+  ...
+# Subtest: caption groups, timestamps and format exports
+ok 22 - caption groups, timestamps and format exports
+  ---
+  duration_ms: 0.650046
+  type: 'test'
+  ...
+# Subtest: component registry contains reusable 2D, video and 3D scenes
+ok 23 - component registry contains reusable 2D, video and 3D scenes
+  ---
+  duration_ms: 0.088486
+  type: 'test'
+  ...
+# Subtest: the bundled project validates with no errors
+ok 24 - the bundled project validates with no errors
+  ---
+  duration_ms: 7.259766
+  type: 'test'
+  ...
+# Subtest: schema failures come back as paths, not exceptions
+ok 25 - schema failures come back as paths, not exceptions
+  ---
+  duration_ms: 2.043412
+  type: 'test'
+  ...
+# Subtest: missing files, unsafe paths and wrong asset kinds are errors
+ok 26 - missing files, unsafe paths and wrong asset kinds are errors
+  ---
+  duration_ms: 3.114515
+  type: 'test'
+  ...
+# Subtest: required assets, chart shape and gltf references are enforced
+ok 27 - required assets, chart shape and gltf references are enforced
+  ---
+  duration_ms: 4.959566
+  type: 'test'
+  ...
+# Subtest: warnings: provenance, unknown params, gaps, unrealistic speech rate
+ok 28 - warnings: provenance, unknown params, gaps, unrealistic speech rate
+  ---
+  duration_ms: 1.845988
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 261.921924

@@ -20,7 +20,11 @@ npm run api
 Open http://localhost:4174. The built studio is served by the local API. It includes the timeline, real audio waveform, scene inspector, JSON import/export, preview, project version history, and render controls. The server binds to loopback by default; it is not an authenticated multi-user cloud deployment.
 
 ```sh
-npm test
+npm test                      # fast unit tests (timeline, schema, validator, registry, skills)
+npm run test:e2e              # starts the API, cancels jobs, drives MCP, renders frames twice and compares hashes
+npm run validate -- projects/apollo11.json   # structured errors/warnings with fixes
+npm run align -- projects/apollo11.json      # refine caption word timings against the voice (alignment: refined)
+npm run schema                # regenerate schema/project.schema.json from the Zod schema
 npm run render -- --project projects/apollo11.json --out exports/Apollo-11-Documentary.mp4
 npm run render -- --project projects/apollo11.json --preview
 npm run render -- --project projects/apollo11.json --scene scene-05
@@ -41,7 +45,7 @@ Completed chunks have cache receipts; the checkpoint concatenation path is an ex
 
 ## Timeline contract
 
-`packages/timeline/index.ts` owns the Zod schema. Project width/height/fps/duration; assets with IDs, media paths, credit, dates and source references; scenes with start/duration/component/transition/params; per-layer keyframes, event triggers by local second or narration word; ordered word timings; audio track placement, role, volume and fades; caption options. All scene IDs and asset references are checked before rendering.
+`packages/timeline/index.ts` owns the Zod schema. Project width/height/fps/duration; assets with IDs, media paths, credit, dates and source references; scenes with start/duration/component/transition/params; per-layer keyframes, event triggers by local second or narration word (scene-local time includes `offset`, so split scenes keep one continuous clock; `span` is the original scene length); ordered word timings; audio track placement, role, volume and fades; caption options. All scene IDs and asset references are checked before rendering.
 
 The render frame clock is the only source for animated geometry, camera, effects, transitions, and captions. Overlap is composited in scene order. Split operations create new IDs. Asset paths are relative to `public/`. For a new project, copy media to `public/assets/`, create or import project JSON, render. The studio does not regenerate speech when its narration field changes; regenerate the audio and alignment separately.
 
@@ -67,6 +71,7 @@ npm run audio:mix -- projects/apollo11.json public/assets/master.wav
 - GET /api/health
 - GET /api/components
 - GET /api/projects, GET /api/projects/:id
+- POST /api/validate ({project}) → `{ok, errors[], warnings[], stats}` with paths and suggested fixes
 - POST /api/projects (validated project JSON)
 - POST /api/scenes ({projectId, scene})
 - POST /api/render, /api/render/preview, /api/render/accelerated, /api/render/scene ({projectId or project, sceneId when applicable, codec, concurrency})
@@ -75,11 +80,19 @@ npm run audio:mix -- projects/apollo11.json public/assets/master.wav
 - GET /api/projects/:id/versions; POST /api/projects/:id/restore
 - WS /api/events (job updates)
 
-Queue snapshots prevent later project edits affecting queued jobs. Local HTTP only, in-memory job registry and one active worker. The stdio MCP server (`npm run mcp`) exposes registry, render, and render-status tools through the API. JSON-RPC initialization, tool listing and registry calls were smoke-tested. External MCP client interoperability is not yet fully tested.
+Queue snapshots prevent later project edits affecting queued jobs. Local HTTP only, in-memory job registry and one active worker. The stdio MCP server (`npm run mcp`) exposes `component_registry` (components with parameters and asset requirements), `list_projects`, `get_project`, `validate_project`, `save_project`, `update_scene`, `project_versions`, `restore_version`, `render_documentary`, `render_scene`, `render_status` and `cancel_render` through the API. Tool failures are returned in-band (`isError`) so an agent can read and fix them. JSON-RPC initialization, tool listing and registry calls were smoke-tested. External MCP client interoperability is not yet fully tested.
 
 ## Output verification
 
-`workers/qa.py` uses FFprobe/FFmpeg to inspect duration, FPS, dimensions, codecs, stream duration, missing assets, sample peak, corrupted media and black segments; it checks word-time validity. Contact sheet tool samples every scene. This is not a substitute for human visual review or verified speech alignment.
+`workers/qa.py` reads the render sidecar (`<video>.render.json`) so previews, scene renders and frame ranges are judged against what was requested, then checks resolution, fps, **decoded frame count**, duration, codec, audio, decode errors, black segments, peak / true peak / integrated loudness, missing assets, caption time validity, scene coverage, caption line wrapping, provenance fields and **caption-versus-speech sync** (share of caption words overlapping measured speech, uncaptioned speech, best-fit lag). `--strict` exits non-zero unless PASS. The contact-sheet tool samples every scene. None of this replaces human review of facts, aesthetics or word-perfect alignment.
+
+## Alignment status
+
+`alignment` in the project says how far to trust `words`: `none`, `estimated` (sentence-proportional), `refined` (`npm run align`: measured speech-activity runs; improves but is not word-accurate), `verified` (forced alignment such as WhisperX, spot-checked). Only set `verified` after forced alignment.
+
+## Agent skills
+
+`AGENTS.md` and `skills/` teach an AI agent to run the whole pipeline with this engine: brief and script, assets and provenance, timeline JSON, narration and captions, render and delivery, review and QA, plus optional HyperFrames interop. A Claude Code entry skill lives at `.claude/skills/documentary-engine/`. The staged layout is inspired by [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (AGPL-3.0; nothing copied). [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) is an optional external tool, not a dependency. `npm test` verifies the skills' links, npm scripts and MCP tool names still exist.
 
 ## Implementation status
 

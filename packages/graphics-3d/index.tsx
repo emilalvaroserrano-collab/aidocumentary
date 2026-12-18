@@ -6,11 +6,11 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {seeded} from '../effects/index.tsx';
 import {vertexShader,flameFragment} from '../shaders/index.ts';
-import type {Scene,Project} from '../timeline/index.ts';
+import {sceneTime} from '../timeline/index.ts';import type {Scene,Project} from '../timeline/index.ts';
 function Model({src}:{src:string}){const g=useLoader(GLTFLoader,src);return <primitive object={g.scene.clone()} scale={1.4}/>}
 function Astronaut({time}:{time:number}){const swing=Math.sin(time*4)*.25;return <group position={[0,-.7,0]} rotation={[0,.25,0]}><mesh position={[0,1,0]}><capsuleGeometry args={[.34,.55,6,16]}/><meshStandardMaterial color="#d9dde1" roughness={.8}/></mesh><mesh position={[0,1.66,0]}><sphereGeometry args={[.32,24,24]}/><meshStandardMaterial color="#bbc8d1" metalness={.6} roughness={.25}/></mesh><mesh position={[0,1.66,.17]} scale={[1,.72,.6]}><sphereGeometry args={[.28,24,24]}/><meshStandardMaterial color="#a68c4c" metalness={.9}/></mesh>{[-1,1].map((side,i)=><group key={i} position={[side*.44,1.14,0]} rotation={[swing*side,0,side*.2]}><mesh position={[0,-.28,0]}><capsuleGeometry args={[.12,.38,6,12]}/><meshStandardMaterial color="#e0e3e8"/></mesh></group>)}{[-1,1].map(side=><group key={side} position={[side*.19,.64,0]} rotation={[swing*side,0,0]}><mesh position={[0,-.32,0]}><capsuleGeometry args={[.15,.48,6,12]}/><meshStandardMaterial color="#c9cfd4"/></mesh></group>)}<mesh position={[0,1,-.35]}><boxGeometry args={[.66,.75,.3]}/><meshStandardMaterial color="#c9c9c9"/></mesh></group>}
 function Space({scene,project}:{scene:Scene;project:Project}){
- const f=useCurrentFrame(),{fps}=useVideoConfig(),t=f/fps;const {camera}=useThree();
+ const f=useCurrentFrame(),{fps}=useVideoConfig(),t=sceneTime(f,fps,scene);const {camera}=useThree();
  const mode=String(scene.params.mode||'orbit');
  camera.position.set(mode==='surface'?3.8+Math.sin(t*.25)*.6:0,mode==='surface'?2.2:1,mode==='surface'?6.4:7.5);camera.lookAt(0,mode==='surface'?.6:0,0);
  const stars=useMemo(()=>{let p=[];for(let i=0;i<350;i++){const a=seeded(i+50)*Math.PI*2,z=seeded(i+600)*2-1,r=30;p.push(Math.cos(a)*Math.sqrt(1-z*z)*r,z*r,Math.sin(a)*Math.sqrt(1-z*z)*r)}return new Float32Array(p)},[]);
